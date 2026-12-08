@@ -50,6 +50,7 @@ import java.util.Objects;
 
 @Component
 public class ElasticsearchAlertTrashIndex extends ElasticsearchDocumentBase<AlertTrashVo> {
+    private static final String ATTR_OBJ = "attrObj";
     static Logger logger = LoggerFactory.getLogger(ElasticsearchAlertTrashIndex.class);
 
 
@@ -144,10 +145,14 @@ public class ElasticsearchAlertTrashIndex extends ElasticsearchDocumentBase<Aler
             ));
             boolQueryBuilder.must(query);
         }
-        //关键字
+        // 仅检索固定字段。保留宽容解析，避免关键字在数字或日期字段上触发解析错误。
         if (StringUtils.isNotBlank(alertVo.getKeyword())) {
             boolQueryBuilder.must(new Query.Builder()
-                    .multiMatch(m -> m.query(alertVo.getKeyword()).operator(Operator.And).fields("*"))
+                    .multiMatch(m -> m.query(alertVo.getKeyword())
+                            .operator(Operator.And)
+                            .lenient(true)
+                            .fields("id", "level", "title", "updateTime", "alertTime", "deleteTime",
+                                    "deleteUser", "isClose", "type", "status", "source", "uniqueKey"))
                     .build());
         }
         //告警时间
@@ -289,6 +294,7 @@ public class ElasticsearchAlertTrashIndex extends ElasticsearchDocumentBase<Aler
                                 )
                         ))
                 .mappings(m -> m
+                        .dynamic(DynamicMapping.False)
                         .properties("id", p -> p.long_(l -> l))                        // bigint -> long
                         .properties("level", p -> p.integer(i -> i))                  // int -> integer
                         .properties("title", p -> p.text(t -> elasticsearchVo.getConfig().containsKey("analyser") ? t.analyzer(elasticsearchVo.getConfig().getString("analyser")) : t))
@@ -301,7 +307,7 @@ public class ElasticsearchAlertTrashIndex extends ElasticsearchDocumentBase<Aler
                         .properties("status", p -> p.keyword(k -> k))                 // enum -> keyword
                         .properties("source", p -> p.keyword(k -> k.normalizer("lowercase_normalizer")))                 // varchar -> keyword
                         .properties("uniqueKey", p -> p.keyword(k -> k))             // char -> keyword
-                        .properties("attrObj", p -> p.object(o -> o.dynamic(DynamicMapping.True)))
+                        .properties(ATTR_OBJ, p -> p.object(o -> o.dynamic(DynamicMapping.False)))
                 );
         if (MapUtils.isNotEmpty(elasticsearchVo.getConfig())) {
             if (elasticsearchVo.getConfig().containsKey("numberOfShards")) {
@@ -338,7 +344,6 @@ public class ElasticsearchAlertTrashIndex extends ElasticsearchDocumentBase<Aler
 
     @Override
     public Map<String, Object> makeupDocument(AlertTrashVo alertVo) {
-        // 准备文档数据
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 
         Map<String, Object> document = new HashMap<>();
@@ -354,7 +359,8 @@ public class ElasticsearchAlertTrashIndex extends ElasticsearchDocumentBase<Aler
         document.put("status", alertVo.getStatus());
         document.put("source", alertVo.getSource());
         document.put("uniqueKey", alertVo.getUniqueKey());
-        document.put("attrObj", alertVo.getAttrObj());
+        // 扩展属性原样保存在索引文档中，由固定字段提供检索。
+        document.put(ATTR_OBJ, alertVo.getAttrObj());
         return document;
     }
 
