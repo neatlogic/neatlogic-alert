@@ -1,0 +1,11 @@
+{
+  "fields": [
+    {"name": "testId", "type": "text", "labelKey": "term.alert.selfcheck.testid", "defaultValue": "${testId}"}
+  ],
+  "executionConfig": {
+    "stopOnFailure": 1,
+    "pollInterval": 3,
+    "maxAttempts": 10,
+    "outputs": [{"name": "alertId", "path": "response.alertId"}]
+  }
+}

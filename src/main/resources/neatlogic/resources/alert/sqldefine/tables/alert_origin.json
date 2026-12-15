@@ -48,6 +48,11 @@
       "name": "alert_data",
       "type": "longtext",
       "description": "转换后的告警数据。"
+    },
+    {
+      "name": "selfcheck_id",
+      "type": "varchar(64)",
+      "description": "告警自检标识，仅模拟消息携带，由投递订阅和本次随机标识组成。"
     }
   ],
   "indexes": [
@@ -70,6 +75,16 @@
         "time"
       ],
       "description": "普通索引，覆盖 time 字段，适合用于过滤、关联或排序查询。"
+    },
+    {
+      "name": "idx_alert_origin_selfcheck_id",
+      "type": "BTREE",
+      "unique": false,
+      "primary": false,
+      "columns": [
+        "selfcheck_id"
+      ],
+      "description": "按本次自检标识关联原始告警。"
     }
   ]
 }

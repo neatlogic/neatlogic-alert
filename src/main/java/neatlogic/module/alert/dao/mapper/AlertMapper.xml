@@ -645,6 +645,7 @@
     <insert id="insertAlertOrigin" parameterType="neatlogic.framework.alert.dto.OriginalAlertVo">
         insert into alert_origin
         (id,
+         <if test="selfCheckId != null">selfcheck_id,</if>
          content,
          type,
          adaptor,
@@ -654,6 +655,7 @@
          source,
          alert_data)
         values (#{id},
+                <if test="selfCheckId != null">#{selfCheckId},</if>
                 #{content, typeHandler=CompressHandler},
                 #{type},
                 #{adaptor},

@@ -38,6 +38,7 @@ public class AlertSubscribe extends SubscribeHandlerBase {
                 OriginalAlertVo alertVo = new OriginalAlertVo();
                 alertVo.setSource(InputFrom.MQ.getValue());
                 alertVo.setContent(message.toString());
+                alertVo.setSelfCheckId(AlertSelfCheckMarker.extract(subscribeVo.getId(), alertVo.getContent()));
                 alertVo.setTime(new Date());
                 alertVo.setType(alertType);
                 alertVo.setAdaptor(adaptor);

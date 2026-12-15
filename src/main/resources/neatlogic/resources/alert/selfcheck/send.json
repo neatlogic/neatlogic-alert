@@ -1,0 +1,37 @@
+{
+  "fields": [
+    {
+      "name": "topicName",
+      "type": "select",
+      "required": true,
+      "labelKey": "term.alert.selfcheck.topiclabel",
+      "placeholderKey": "term.alert.selfcheck.topic",
+      "url": "/api/rest/mq/topic/list",
+      "valueName": "name",
+      "textName": "name",
+      "optionFields": ["name", "handler", "label"],
+      "filter": {"isActive": 1, "isEnable": true}
+    },
+    {
+      "name": "subscribeId",
+      "type": "select",
+      "labelKey": "term.alert.selfcheck.subscriptionlabel",
+      "placeholderKey": "term.alert.selfcheck.subscription",
+      "url": "/api/rest/alert/selfcheck/subscribe/list",
+      "valueName": "id",
+      "textName": "name",
+      "paramFields": {"topicName": "topicName"}
+    },
+    {
+      "name": "content",
+      "type": "textarea",
+      "rows": 6,
+      "labelKey": "term.alert.selfcheck.contentlabel",
+      "tipKey": "term.alert.selfcheck.content",
+      "contains": "${testId}",
+      "errorKey": "term.alert.selfcheck.marker",
+      "defaultValue": "{\"title\":\"[SelfCheck] ${testId}\",\"uniqueKey\":\"${testId}\"}"
+    }
+  ],
+  "executionConfig": {"stopOnFailure": 1, "outputs": [{"name": "testId", "path": "response.testId"}]}
+}

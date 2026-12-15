@@ -1,0 +1,17 @@
+{
+  "fields": [
+    {"name": "alertId", "type": "text", "labelKey": "term.alert.selfcheck.alertid", "defaultValue": "${alertId}"},
+    {
+      "name": "eventHandlerIdList",
+      "type": "select",
+      "multiple": true,
+      "labelKey": "term.alert.selfcheck.handlerlabel",
+      "tipKey": "term.alert.selfcheck.handlers",
+      "dynamicUrl": "/api/rest/alert/selfcheck/handler/list",
+      "valueName": "id",
+      "textName": "name",
+      "previousParams": {"subscribeId": {"apiToken": "alert/selfcheck/send", "field": "subscribeId"}}
+    }
+  ],
+  "executionConfig": {"pollInterval": 3, "maxAttempts": 20}
+}

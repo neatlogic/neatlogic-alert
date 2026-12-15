@@ -48,6 +48,11 @@
       "name": "alert_data",
       "type": "longtext",
       "description": "Transferred alert data."
+    },
+    {
+      "name": "selfcheck_id",
+      "type": "varchar(64)",
+      "description": "Correlation ID for simulated messages, including the target subscription and a random identifier."
     }
   ],
   "indexes": [
@@ -70,6 +75,16 @@
         "time"
       ],
       "description": "Standard index covering the time field, suitable for filtering, join, and sort queries."
+    },
+    {
+      "name": "idx_alert_origin_selfcheck_id",
+      "type": "BTREE",
+      "unique": false,
+      "primary": false,
+      "columns": [
+        "selfcheck_id"
+      ],
+      "description": "Locates the original alert associated with a self-check message."
     }
   ]
 }
