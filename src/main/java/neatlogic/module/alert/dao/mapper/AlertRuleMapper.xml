@@ -58,8 +58,14 @@
         config as configStr
         from alert_rule
         <where>
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+            <if test="label != null and label != ''">
+                and label like concat('%', #{label}, '%')
+            </if>
             <if test="isActive != null">
-                is_active = #{isActive}
+                and is_active = #{isActive}
             </if>
         </where>
         order by id desc

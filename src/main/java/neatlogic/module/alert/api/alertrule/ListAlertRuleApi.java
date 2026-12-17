@@ -50,7 +50,11 @@ public class ListAlertRuleApi extends PrivateApiComponentBase {
         return null;
     }
 
-    @Input({@Param(name = "isActive", type = ApiParamType.INTEGER, desc = "是否激活", rule = "0,1")})
+    @Input({
+            @Param(name = "name", type = ApiParamType.STRING, desc = "唯一标识"),
+            @Param(name = "label", type = ApiParamType.STRING, desc = "名称"),
+            @Param(name = "isActive", type = ApiParamType.INTEGER, desc = "是否激活", rule = "0,1")
+    })
     @Output({@Param(explode = AlertRuleVo[].class)})
     @Description(desc = "获取告警规则列表")
     @Override

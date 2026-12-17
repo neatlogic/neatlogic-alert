@@ -79,6 +79,12 @@
             <if test="keyword != null and keyword != ''">
                 and (a.name like concat(#{keyword}, '%') or a.label like concat(#{keyword}, '%'))
             </if>
+            <if test="name != null and name != ''">
+                and a.name like concat('%', #{name}, '%')
+            </if>
+            <if test="label != null and label != ''">
+                and a.label like concat('%', #{label}, '%')
+            </if>
             <if test="isActive != null">
                 and a.is_active = #{isActive}
             </if>
